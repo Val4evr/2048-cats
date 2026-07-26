@@ -1,0 +1,71 @@
+name: Cats2048
+options:
+  bundleIdPrefix: dev.valprok
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    CODE_SIGNING_ALLOWED: "NO"
+    CODE_SIGN_IDENTITY: ""
+    ENABLE_USER_SCRIPT_SANDBOXING: "NO"
+targets:
+  Cats2048:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+      - path: Resources
+        buildPhase: resources
+    info:
+      path: Generated/Info.plist
+      properties:
+        CFBundleDisplayName: "2048 Cats!"
+        CFBundleShortVersionString: "1.0"
+        CFBundleVersion: "1"
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UIStatusBarHidden: true
+        UIViewControllerBasedStatusBarAppearance: false
+        UIRequiresFullScreen: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.valprok.cats2048
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        INFOPLIST_KEY_UIStatusBarHidden: "YES"
+        TARGETED_DEVICE_FAMILY: "1"
+  Cats2048Tests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests/UnitTests
+    dependencies:
+      - target: Cats2048
+    settings:
+      base:
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Cats2048.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Cats2048"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+  Cats2048UITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: Tests/UITests
+    dependencies:
+      - target: Cats2048
+schemes:
+  Cats2048:
+    build:
+      targets:
+        Cats2048: all
+        Cats2048Tests: [test]
+        Cats2048UITests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - Cats2048Tests
+        - Cats2048UITests

@@ -1,0 +1,8 @@
+# Xcode / build artifacts (project is generated: run `xcodegen generate`)
+Cats2048.xcodeproj/
+build/
+DerivedData/
+*.xcresult
+xcuserdata/
+.DS_Store
+excalidraw.log
